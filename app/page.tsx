@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import {
   ArrowUpRight,
@@ -31,6 +32,7 @@ import {
   SiAmazonwebservices,
   SiC,
   SiCplusplus,
+  SiDocker,
   SiDotnet,
   SiFlutter,
   SiJavascript,
@@ -41,6 +43,7 @@ import {
   SiReact,
   SiSharp,
   SiTailwindcss,
+  SiThreedotjs,
   SiTypescript,
 } from "react-icons/si";
 
@@ -48,15 +51,46 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { SmartQaWidget } from "@/components/smart-qa-widget";
+import { ErgonomicDesk3D } from "@/components/ergonomic-desk-3d";
+import {
+  CAPABILITIES_BILINGUAL,
+  EDUCATION_BILINGUAL,
+  EXPERIENCES_BILINGUAL,
+  FREELANCE_PACKAGES,
+  LATEST_PROJECTS,
+  METRICS_BILINGUAL,
+  SELECTED_WORKS_COPY,
+  tx,
+  type Lang,
+} from "@/lib/portfolio-addons";
+
+const UwbIsometricSim = dynamic(
+  () => import("@/components/uwb-isometric-sim").then((m) => m.UwbIsometricSim),
+  { ssr: false },
+);
+
+const ContainmentDigitalTwinSim = dynamic(
+  () =>
+    import("@/components/containment-digital-twin-sim").then(
+      (m) => m.ContainmentDigitalTwinSim,
+    ),
+  { ssr: false },
+);
+
+const BiometricDoorSim = dynamic(
+  () => import("@/components/biometric-door-sim").then((m) => m.BiometricDoorSim),
+  { ssr: false },
+);
 
 const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "GitHub", href: "#github" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Contact", href: "#contact" },
+  { label: { en: "Work", id: "Proyek" }, href: "#work" },
+  { label: { en: "Freelance", id: "Freelance" }, href: "#freelance" },
+  { label: { en: "GitHub", id: "GitHub" }, href: "#github" },
+  { label: { en: "Capabilities", id: "Kapabilitas" }, href: "#capabilities" },
+  { label: { en: "Experience", id: "Pengalaman" }, href: "#experience" },
+  { label: { en: "Skills", id: "Keahlian" }, href: "#skills" },
+  { label: { en: "Contact", id: "Kontak" }, href: "#contact" },
 ];
 
 const metrics = [
@@ -160,10 +194,10 @@ const capabilities = [
   },
   {
     icon: Code2,
-    title: "Full-Stack Web Development",
+    title: "Web & Mobile Development",
     description:
-      "Responsive applications with clear information architecture, API integration, and maintainable frontend systems.",
-    points: ["React and Next.js", "TypeScript and REST APIs", "Database-backed workflows"],
+      "Responsive web and cross-platform mobile applications with clear architecture, API integration, and maintainable systems.",
+    points: ["React, Next.js & Flutter", "TypeScript and REST APIs", "Database-backed workflows"],
   },
   {
     icon: Wrench,
@@ -173,11 +207,15 @@ const capabilities = [
     points: ["PLC and HMI workflows", "Electrical systems", "Control system support"],
   },
   {
-    icon: ShieldCheck,
-    title: "Custom Software Solutions",
+    icon: Network,
+    title: "Networking & Data Center Relations",
     description:
-      "Purpose-built software for business operations, security use cases, and systems that connect teams with equipment.",
-    points: ["Enterprise tools", "System integration", "Security-aware implementation"],
+      "Infrastructure connectivity, VPN tunneling, and Data Center DCIM/containment coordination for reliable operations.",
+    points: [
+      "MikroTik routing, VLAN & VPN (WireGuard/OpenVPN)",
+      "Data Center Containment, BMS & Rack Telemetry",
+      "Modbus TCP, BACnet, SNMP v3 & Docker/K8s",
+    ],
   },
 ];
 
@@ -190,11 +228,11 @@ const experiences = [
       "Leading IoT software development, system architecture, hardware-software integration, and solution delivery for operational environments.",
   },
   {
-    role: "Data Center Project Contributor",
-    company: "Containment Systems & Lithium Battery Monitoring",
+    role: "Data Center Relations & Infrastructure Contributor",
+    company: "Containment Systems, DCIM & Networking",
     period: "Project Experience",
     description:
-      "Hands-on experience across data center projects, especially containment monitoring, lithium battery monitoring, and automation integration.",
+      "Hands-on experience across data center operations, containment monitoring, lithium battery BMS, MikroTik networking, and VPN tunnel integration.",
   },
   {
     role: "Warehouse Operations Intern",
@@ -233,20 +271,23 @@ const technicalSkills = [
   { name: "C++", value: 75, icon: SiCplusplus },
   { name: "Flutter", value: 65, icon: SiFlutter },
   { name: "Tailwind CSS", value: 90, icon: SiTailwindcss },
+  { name: "Three.js", value: 80, icon: SiThreedotjs },
+  { name: "Docker", value: 85, icon: SiDocker },
 ];
 
 const engineeringSkills = [
   "PLC",
   "HMI",
   "Electrical",
-  "Networking",
+  "MikroTik Networking",
+  "VPN (WireGuard / OpenVPN / Tailscale)",
+  "Data Center DCIM & Containment",
+  "Modbus / BACnet / SNMP",
+  "Docker & Kubernetes",
   "Hardware",
   "Technical Drawing",
   "Wiring",
   "Measuring Electrical Tools",
-  "Excel",
-  "PowerPoint",
-  "Google Docs",
   "English",
   "Indonesian",
 ];
@@ -358,10 +399,10 @@ function SectionHeading({
   );
 }
 
-function LoadingScreen() {
+function LoadingScreen({ lang, onSkip }: { lang: Lang; onSkip: () => void }) {
   return (
     <main className="min-h-[100dvh] bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50">
-      <div className="mx-auto flex min-h-[100dvh] max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid min-h-[100dvh] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div className="w-full max-w-xl">
           <div className="mb-8 flex items-center gap-3">
             <span className="flex h-12 w-12 animate-pulse items-center justify-center rounded-md bg-zinc-950 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950">
@@ -371,7 +412,9 @@ function LoadingScreen() {
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
                 Portfolio
               </p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">Preparing experience</p>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                {lang === "en" ? "Preparing experience" : "Menyiapkan pengalaman"}
+              </p>
             </div>
           </div>
           <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
@@ -383,6 +426,15 @@ function LoadingScreen() {
               style={{ animation: "loading-bar 1s ease-in-out infinite" }}
             />
           </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onSkip}
+            className="mt-6 rounded-md"
+          >
+            {lang === "en" ? "Enter Portfolio" : "Masuk Portofolio"}
+          </Button>
           <style jsx global>{`
             @keyframes loading-bar {
               0% {
@@ -393,6 +445,10 @@ function LoadingScreen() {
               }
             }
           `}</style>
+        </div>
+
+        <div>
+          <ErgonomicDesk3D lang={lang} />
         </div>
       </div>
     </main>
@@ -467,7 +523,11 @@ export default function Portfolio() {
   const [mounted, setMounted] = useState(false);
   const [introLoading, setIntroLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [uwbSimOpen, setUwbSimOpen] = useState(false);
+  const [containmentSimOpen, setContainmentSimOpen] = useState(false);
+  const [bioSimOpen, setBioSimOpen] = useState(false);
   const [githubData, setGithubData] = useState<GitHubData | null>(null);
   const [githubError, setGithubError] = useState<string | null>(null);
   const [githubLoading, setGithubLoading] = useState(true);
@@ -476,7 +536,7 @@ export default function Portfolio() {
     setMounted(true);
     const introTimer = window.setTimeout(() => {
       setIntroLoading(false);
-    }, 950);
+    }, 4500);
 
     let ignore = false;
     async function loadGitHub() {
@@ -514,7 +574,7 @@ export default function Portfolio() {
   };
 
   if (!mounted || introLoading) {
-    return <LoadingScreen />;
+    return <LoadingScreen lang={lang} onSkip={() => setIntroLoading(false)} />;
   }
 
   const githubRepositories =
@@ -553,15 +613,39 @@ export default function Portfolio() {
                 href={item.href}
                 className="rounded-md px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white"
               >
-                {item.label}
+                {tx(item.label, lang)}
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <Button asChild size="sm" className="hidden rounded-md sm:inline-flex">
-              <a href="#contact">Start a Project</a>
+              <a href="#contact">{lang === "en" ? "Start a Project" : "Mulai Proyek"}</a>
             </Button>
+            <div className="flex items-center rounded-md border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`rounded px-2 py-1 text-xs font-medium transition ${
+                  lang === "en"
+                    ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
+                    : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("id")}
+                className={`rounded px-2 py-1 text-xs font-medium transition ${
+                  lang === "id"
+                    ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950"
+                    : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                ID
+              </button>
+            </div>
             <Button
               variant="outline"
               size="icon"
@@ -593,7 +677,7 @@ export default function Portfolio() {
                   onClick={() => setMenuOpen(false)}
                   className="rounded-md px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-900"
                 >
-                  {item.label}
+                  {tx(item.label, lang)}
                 </a>
               ))}
             </nav>
@@ -605,26 +689,29 @@ export default function Portfolio() {
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:gap-10 sm:px-6 sm:py-16 md:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center">
             <Badge className="mb-4 w-fit rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs text-emerald-800 hover:bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-200 sm:mb-6 sm:px-3 sm:py-1 sm:text-sm">
-              Available for IoT, automation, and full-stack projects
+              {lang === "en"
+                ? "Open for Freelance: Software Development & Hardware IoT"
+                : "Terbuka untuk Freelance: Software Development & Hardware IoT"}
             </Badge>
             <h1 className="max-w-4xl text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl md:text-6xl">
               Alfi Maulana Al-Farisi
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-700 dark:text-zinc-300 sm:mt-5 sm:text-xl sm:leading-8">
-              IoT Engineer and Software Developer building practical systems that connect hardware,
-              software, and operational workflows.
+              {lang === "en"
+                ? "IoT Engineer, Data Center & Networking Specialist, and Full-Stack Software Developer — available for freelance Software Development and Hardware IoT projects."
+                : "IoT Engineer, Spesialis Data Center & Networking, serta Full-Stack Software Developer — melayani proyek freelance Software Development dan Hardware IoT."}
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
               <Button asChild size="lg" className="rounded-md">
                 <a href="mailto:alfimaulana2003@gmail.com">
                   <Mail className="mr-2 h-4 w-4" />
-                  Contact Me
+                  {lang === "en" ? "Contact Me" : "Hubungi Saya"}
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-md">
                 <a href="/cv/CV 2024.docx" download>
                   <Download className="mr-2 h-4 w-4" />
-                  Download CV
+                  {lang === "en" ? "Download CV" : "Unduh CV"}
                 </a>
               </Button>
               <Button asChild size="lg" variant="ghost" className="rounded-md">
@@ -651,10 +738,10 @@ export default function Portfolio() {
                 />
               </button>
               <div className="grid grid-cols-2 gap-3 border-t border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 sm:grid-cols-3 sm:gap-4 sm:p-5">
-                {metrics.map((metric) => (
-                  <div key={metric.label}>
+                {METRICS_BILINGUAL.map((metric) => (
+                  <div key={metric.label.en}>
                     <div className="text-xl font-semibold text-zinc-950 dark:text-white sm:text-2xl">{metric.value}</div>
-                    <div className="mt-0.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400 sm:mt-1 sm:text-sm">{metric.label}</div>
+                    <div className="mt-0.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400 sm:mt-1 sm:text-sm">{tx(metric.label, lang)}</div>
                   </div>
                 ))}
               </div>
@@ -666,9 +753,17 @@ export default function Portfolio() {
       <AnimatedSection id="github" className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <SectionHeading
-            eyebrow="GitHub Live Data"
-            title="Profile, repositories, and contribution activity from GitHub GraphQL."
-            description="Data ini diambil melalui internal API route dari GitHub GraphQL contributionsCollection, sehingga token tetap berada di server."
+            eyebrow={lang === "en" ? "GitHub Live Data" : "Data Live GitHub"}
+            title={
+              lang === "en"
+                ? "Profile, repositories, and contribution activity from GitHub GraphQL."
+                : "Profil, repositori, dan aktivitas kontribusi langsung dari GitHub GraphQL."
+            }
+            description={
+              lang === "en"
+                ? "Fetched via internal Next.js API route from GitHub GraphQL contributionsCollection so tokens stay server-side."
+                : "Data ini diambil melalui internal API route dari GitHub GraphQL contributionsCollection, sehingga token tetap berada di server."
+            }
           />
 
           {githubError ? (
@@ -733,11 +828,33 @@ export default function Portfolio() {
               <div className="grid gap-4 sm:gap-6">
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-5">
                   {[
-                    ["Total", githubData?.contributions.total, `${githubData?.contributions.year ?? 2026} contributions`],
-                    ["Commits", githubData?.contributions.commits, "commit contributions"],
-                    ["Pull Requests", githubData?.contributions.pullRequests, "opened PRs"],
-                    ["Issues", githubData?.contributions.issues, "opened issues"],
-                    ["Reviews", githubData?.contributions.reviews, "PR reviews"],
+                    [
+                      "Total",
+                      githubData?.contributions.total,
+                      lang === "en"
+                        ? `${githubData?.contributions.year ?? 2026} contributions`
+                        : `kontribusi ${githubData?.contributions.year ?? 2026}`,
+                    ],
+                    [
+                      "Commits",
+                      githubData?.contributions.commits,
+                      lang === "en" ? "commit contributions" : "kontribusi commit",
+                    ],
+                    [
+                      "Pull Requests",
+                      githubData?.contributions.pullRequests,
+                      lang === "en" ? "opened PRs" : "PR dibuat",
+                    ],
+                    [
+                      "Issues",
+                      githubData?.contributions.issues,
+                      lang === "en" ? "opened issues" : "issue dibuat",
+                    ],
+                    [
+                      "Reviews",
+                      githubData?.contributions.reviews,
+                      lang === "en" ? "PR reviews" : "review PR",
+                    ],
                   ].map(([label, value, caption]) => (
                     <Card key={label as string} className="rounded-lg border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                       <CardContent className="p-3 sm:p-4">
@@ -755,19 +872,23 @@ export default function Portfolio() {
                   <CardContent className="p-3 sm:p-5">
                     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                       <div>
-                        <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">Contribution Calendar</h3>
+                        <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">
+                          {lang === "en" ? "Contribution Calendar" : "Kalender Kontribusi"}
+                        </h3>
                         <p className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">
-                          {activeContributionDays.length} active days in {githubData?.contributions.year ?? 2026}
+                          {activeContributionDays.length}{" "}
+                          {lang === "en" ? "active days in" : "hari aktif pada"}{" "}
+                          {githubData?.contributions.year ?? 2026}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400 sm:gap-2 sm:text-xs">
-                        <span>Less</span>
+                        <span>{lang === "en" ? "Less" : "Sedikit"}</span>
                         <span className="h-2.5 w-2.5 rounded-[2px] bg-zinc-100 dark:bg-zinc-800 sm:h-3 sm:w-3 sm:rounded-sm" />
                         <span className="h-2.5 w-2.5 rounded-[2px] bg-emerald-200 dark:bg-emerald-800 sm:h-3 sm:w-3 sm:rounded-sm" />
                         <span className="h-2.5 w-2.5 rounded-[2px] bg-emerald-400 dark:bg-emerald-600 sm:h-3 sm:w-3 sm:rounded-sm" />
                         <span className="h-2.5 w-2.5 rounded-[2px] bg-emerald-600 dark:bg-emerald-400 sm:h-3 sm:w-3 sm:rounded-sm" />
                         <span className="h-2.5 w-2.5 rounded-[2px] bg-emerald-700 dark:bg-emerald-300 sm:h-3 sm:w-3 sm:rounded-sm" />
-                        <span>More</span>
+                        <span>{lang === "en" ? "More" : "Banyak"}</span>
                       </div>
                     </div>
 
@@ -810,12 +931,22 @@ export default function Portfolio() {
       <AnimatedSection id="work" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div>
           <SectionHeading
-            eyebrow="Selected Work"
-            title="Project interfaces built around real operational needs."
-            description="The portfolio now uses available project screenshots from the app assets, so visitors can inspect actual work instead of generic placeholders."
+            eyebrow={lang === "en" ? "Selected Work" : "Karya Pilihan"}
+            title={
+              lang === "en"
+                ? "Project interfaces built around real operational needs."
+                : "Antarmuka proyek yang dibangun sesuai kebutuhan operasional nyata."
+            }
+            description={
+              lang === "en"
+                ? "Includes interactive 3D simulations for UWB Tracking, Containment Digital Twin, and Biometric Access."
+                : "Dilengkapi simulasi 3D interaktif untuk UWB Tracking, Digital Twin Containment, dan Akses Biometrik."
+            }
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {selectedWorks.map((work) => (
+            {selectedWorks.map((work) => {
+              const localized = SELECTED_WORKS_COPY[work.title];
+              return (
               <Card
                 key={work.title}
                 className="group overflow-hidden rounded-lg border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
@@ -826,15 +957,20 @@ export default function Portfolio() {
                   className="block w-full overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950"
                 >
                   <img
-                    src={work.image}
+                    src={work.image.replace("/images/", "/images/thumbs/").replace(/\.png$/i, ".webp")}
                     alt={`${work.title} preview`}
-                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    width={1280}
+                    height={800}
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                   />
                 </button>
                 <CardContent className="p-4 sm:p-5">
                   <div className="mb-2 flex items-start justify-between gap-2 sm:mb-3 sm:gap-3">
                     <div>
-                      <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300 sm:text-sm">{work.type}</p>
+                      <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300 sm:text-sm">
+                        {localized ? tx(localized.type, lang) : work.type}
+                      </p>
                       <h3 className="mt-0.5 text-base font-semibold text-zinc-950 dark:text-white sm:mt-1 sm:text-xl">{work.title}</h3>
                     </div>
                     <a
@@ -847,13 +983,158 @@ export default function Portfolio() {
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
-                  <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:text-sm sm:leading-6">{work.description}</p>
+                  <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:text-sm sm:leading-6">
+                    {localized ? tx(localized.description, lang) : work.description}
+                  </p>
                   <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                     {work.tags.map((tag) => (
                       <Badge key={tag} variant="secondary" className="rounded-md">
                         {tag}
                       </Badge>
                     ))}
+                  </div>
+                  {work.title.includes("Indoor Tracking") ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => setUwbSimOpen(true)}
+                      className="mt-4 w-full rounded-md bg-emerald-600 text-white hover:bg-emerald-500"
+                    >
+                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
+                    </Button>
+                  ) : null}
+                  {work.title.includes("Containment") ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => setContainmentSimOpen(true)}
+                      className="mt-4 w-full rounded-md bg-blue-600 text-white hover:bg-blue-500"
+                    >
+                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
+                    </Button>
+                  ) : null}
+                  {work.title.includes("Biometrics") ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => setBioSimOpen(true)}
+                      className="mt-4 w-full rounded-md bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                    >
+                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
+                    </Button>
+                  ) : null}
+                </CardContent>
+              </Card>
+              );
+            })}
+          </div>
+
+          <div className="mt-12">
+            <SectionHeading
+              eyebrow={lang === "en" ? "Latest Engineering & R&D" : "Proyek Terbaru & R&D"}
+              title={
+                lang === "en"
+                  ? "Recent AI Vision, Hardware IoT, DCIM, and Enterprise builds."
+                  : "Proyek terbaru di bidang AI Vision, Hardware IoT, DCIM, dan Enterprise."
+              }
+            />
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {LATEST_PROJECTS.map((proj) => (
+                <Card
+                  key={proj.slug}
+                  className="rounded-lg border-zinc-200 bg-white shadow-sm transition hover:border-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white"
+                >
+                  <CardContent className="flex h-full flex-col justify-between p-5">
+                    <div>
+                      <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                        {proj.category}
+                      </p>
+                      <h3 className="mt-1 text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">
+                        {tx(proj.title, lang)}
+                      </h3>
+                      <p className="mt-2 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:text-sm">
+                        {tx(proj.description, lang)}
+                      </p>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {proj.stack.map((tech) => (
+                        <Badge key={tech} variant="secondary" className="rounded-md">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      <AnimatedSection id="freelance" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <SectionHeading
+            eyebrow={lang === "en" ? "Freelance Services & Engagement" : "Layanan Freelance & Kolaborasi"}
+            title={
+              lang === "en"
+                ? "Clear freelance scope for Hardware IoT, Data Center & Networking, and Software."
+                : "Cakupan layanan freelance untuk Hardware IoT, Data Center & Jaringan, serta Software."
+            }
+            description={
+              lang === "en"
+                ? "Available for project-based builds, prototyping, system integration, or technical consulting."
+                : "Tersedia untuk pengerjaan berbasis proyek, prototyping, integrasi sistem, maupun konsultasi teknis."
+            }
+          />
+          <div className="grid gap-5 lg:grid-cols-3">
+            {FREELANCE_PACKAGES.map((pkg) => (
+              <Card
+                key={pkg.id}
+                className="flex flex-col justify-between rounded-lg border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+              >
+                <CardContent className="flex h-full flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <Badge variant="outline" className="rounded-md text-xs">
+                      {tx(pkg.badge, lang)}
+                    </Badge>
+                    <h3 className="mt-3 text-lg font-semibold text-zinc-950 dark:text-white">
+                      {tx(pkg.title, lang)}
+                    </h3>
+                    <p className="mt-2 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:text-sm sm:leading-6">
+                      {tx(pkg.description, lang)}
+                    </p>
+                    <ul className="mt-4 space-y-2">
+                      {pkg.deliverables.map((item) => (
+                        <li
+                          key={item.en}
+                          className="flex gap-2 text-xs text-zinc-700 dark:text-zinc-200 sm:text-sm"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+                          <span>{tx(item, lang)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    <Button asChild size="sm" className="flex-1 rounded-md">
+                      <a
+                        href={`https://wa.me/6283116297507?text=${encodeURIComponent(pkg.whatsappPrefill)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Phone className="mr-1.5 h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                    </Button>
+                    <Button asChild size="sm" variant="outline" className="flex-1 rounded-md">
+                      <a
+                        href={`mailto:alfimaulana2003@gmail.com?subject=${encodeURIComponent(tx(pkg.title, lang))}`}
+                      >
+                        <Mail className="mr-1.5 h-3.5 w-3.5" />
+                        Email
+                      </a>
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -866,19 +1147,33 @@ export default function Portfolio() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div>
             <SectionHeading
-              eyebrow="Capabilities"
-              title="A practical mix of hardware, software, and field delivery."
-              description="The page now explains what Alfi can do in business terms, then supports it with concrete technical scope."
+              eyebrow={lang === "en" ? "Capabilities" : "Kapabilitas"}
+              title={
+                lang === "en"
+                  ? "A practical mix of hardware, software, and field delivery."
+                  : "Perpaduan praktis antara hardware, software, dan implementasi lapangan."
+              }
+              description={
+                lang === "en"
+                  ? "What Alfi delivers in business terms, supported by concrete technical scope."
+                  : "Solusi yang Alfi kerjakan dari sisi bisnis maupun cakupan teknis di lapangan."
+              }
             />
             <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {capabilities.map((capability) => (
+              {capabilities.map((capability, idx) => {
+                const loc = CAPABILITIES_BILINGUAL[idx];
+                return (
                 <Card key={capability.title} className="rounded-lg border-zinc-200 bg-zinc-50 shadow-none dark:border-zinc-800 dark:bg-zinc-900">
                   <CardContent className="p-4 sm:p-6">
                     <capability.icon className="h-7 w-7 text-emerald-700 dark:text-emerald-300 sm:h-8 sm:w-8" />
-                    <h3 className="mt-4 text-base font-semibold text-zinc-950 dark:text-white sm:mt-5 sm:text-lg">{capability.title}</h3>
-                    <p className="mt-2 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-3 sm:text-sm sm:leading-6">{capability.description}</p>
+                    <h3 className="mt-4 text-base font-semibold text-zinc-950 dark:text-white sm:mt-5 sm:text-lg">
+                      {loc ? tx(loc.title, lang) : capability.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-3 sm:text-sm sm:leading-6">
+                      {loc ? tx(loc.description, lang) : capability.description}
+                    </p>
                     <ul className="mt-3 space-y-2 sm:mt-5 sm:space-y-3">
-                      {capability.points.map((point) => (
+                      {(loc ? loc.points.map((pt) => tx(pt, lang)) : capability.points).map((point) => (
                         <li key={point} className="flex gap-1.5 text-xs text-zinc-700 dark:text-zinc-200 sm:gap-2 sm:text-sm">
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300 sm:h-4 sm:w-4" />
                           {point}
@@ -887,7 +1182,8 @@ export default function Portfolio() {
                     </ul>
                   </CardContent>
                 </Card>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -896,17 +1192,21 @@ export default function Portfolio() {
       <AnimatedSection id="experience" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div>
           <SectionHeading
-            eyebrow="Experience"
-            title="Engineering profile grounded in automation and product delivery."
+            eyebrow={lang === "en" ? "Experience" : "Pengalaman"}
+            title={
+              lang === "en"
+                ? "Engineering profile grounded in automation and product delivery."
+                : "Profil engineering yang berakar pada otomasi industri dan pengiriman produk."
+            }
           />
           <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-4">
-              {experiences.map((item) => (
-                <Card key={`${item.role}-${item.company}`} className="rounded-lg border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              {EXPERIENCES_BILINGUAL.map((item) => (
+                <Card key={item.company} className="rounded-lg border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                   <CardContent className="p-4 sm:p-6">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                       <div>
-                        <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">{item.role}</h3>
+                        <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">{tx(item.role, lang)}</h3>
                         <p className="mt-1 flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-300 sm:text-sm">
                           <Building2 className="h-4 w-4" />
                           {item.company}
@@ -914,10 +1214,10 @@ export default function Portfolio() {
                       </div>
                       <Badge variant="outline" className="w-fit rounded-md">
                         <Calendar className="mr-1.5 h-3.5 w-3.5" />
-                        {item.period}
+                        {tx(item.period, lang)}
                       </Badge>
                     </div>
-                    <p className="mt-3 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">{item.description}</p>
+                    <p className="mt-3 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">{tx(item.description, lang)}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -927,24 +1227,30 @@ export default function Portfolio() {
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <GraduationCap className="h-6 w-6 text-emerald-700 dark:text-emerald-300 sm:h-7 sm:w-7" />
-                  <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">Education</h3>
+                  <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">
+                    {lang === "en" ? "Education" : "Pendidikan"}
+                  </h3>
                 </div>
                 <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-6">
-                  {education.map((item) => (
+                  {EDUCATION_BILINGUAL.map((item) => (
                     <div key={item.school} className="border-l border-zinc-200 pl-4 dark:border-zinc-700 sm:pl-5">
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">{item.period}</p>
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 sm:text-sm">{tx(item.period, lang)}</p>
                       <h4 className="mt-0.5 text-sm font-semibold text-zinc-950 dark:text-white sm:mt-1 sm:text-base">{item.school}</h4>
-                      <p className="mt-1.5 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-2 sm:text-sm sm:leading-6">{item.focus}</p>
+                      <p className="mt-1.5 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-2 sm:text-sm sm:leading-6">{tx(item.focus, lang)}</p>
                     </div>
                   ))}
                 </div>
                 <div className="mt-5 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950 sm:mt-8 sm:p-5">
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <Award className="h-5 w-5 text-emerald-700 dark:text-emerald-300 sm:h-6 sm:w-6" />
-                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-white sm:text-base">Leadership</h3>
+                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-white sm:text-base">
+                      {lang === "en" ? "Leadership" : "Kepemimpinan"}
+                    </h3>
                   </div>
                   <p className="mt-2 text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:mt-3 sm:text-sm sm:leading-6">
-                    Karate-DO Head Coach, Karang Taruna public relations, class representative council creative team, and student council experience.
+                    {lang === "en"
+                      ? "Karate-DO Head Coach, Karang Taruna public relations, class representative council creative team, and student council experience."
+                      : "Pelatih Kepala Karate-DO, Humas Karang Taruna, tim kreatif MPK, dan pengalaman OSIS."}
                   </p>
                 </div>
               </CardContent>
@@ -957,11 +1263,15 @@ export default function Portfolio() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div>
             <SectionHeading
-              eyebrow="Skills"
-              title="Technical depth with a clear engineering support layer."
+              eyebrow={lang === "en" ? "Skills" : "Keahlian"}
+              title={
+                lang === "en"
+                  ? "Technical depth with a clear engineering support layer."
+                  : "Kedalaman teknis didukung fondasi engineering yang kuat."
+              }
             />
-            <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_360px]">
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1fr_340px]">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
                 {technicalSkills.map((skill) => (
                   <div key={skill.name} className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900 sm:p-4">
                     <div className="flex items-center justify-between gap-2 sm:gap-3">
@@ -982,7 +1292,9 @@ export default function Portfolio() {
                 <CardContent className="p-4 sm:p-6">
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <Network className="h-6 w-6 text-emerald-700 dark:text-emerald-300 sm:h-7 sm:w-7" />
-                    <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">Engineering & Tools</h3>
+                    <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">
+                      {lang === "en" ? "Engineering & Tools" : "Engineering & Perangkat"}
+                    </h3>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
                     {engineeringSkills.map((skill) => (
@@ -1001,8 +1313,12 @@ export default function Portfolio() {
       <AnimatedSection id="certificates" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div>
           <SectionHeading
-            eyebrow="Certificates"
-            title="Credentials that support IoT, security, UX, and cloud work."
+            eyebrow={lang === "en" ? "Certificates" : "Sertifikasi"}
+            title={
+              lang === "en"
+                ? "Credentials that support IoT, security, UX, and cloud work."
+                : "Sertifikasi yang mendukung keahlian IoT, keamanan siber, UX, dan cloud."
+            }
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {certificates.map((certificate) => (
@@ -1023,7 +1339,7 @@ export default function Portfolio() {
                   <h3 className="mt-1 text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">{certificate.title}</h3>
                   <Button asChild variant="outline" size="sm" className="mt-4 rounded-md sm:mt-5">
                     <a href={certificate.href} target="_blank" rel="noreferrer">
-                      View Credential
+                      {lang === "en" ? "View Credential" : "Lihat Sertifikat"}
                       <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
@@ -1034,58 +1350,21 @@ export default function Portfolio() {
         </div>
       </AnimatedSection>
 
-      <AnimatedSection className="border-y border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div>
-            <SectionHeading
-              eyebrow="Repositories"
-              title="Additional code work across web, IoT, and application development."
-            />
-            <div className="grid gap-3 sm:grid-cols-2 md:gap-3 lg:grid-cols-3">
-              {githubRepositories.map((repo) => (
-                <a
-                  key={repo.name}
-                  href={repo.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 transition hover:border-zinc-950 hover:bg-white dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white dark:hover:bg-zinc-950 sm:p-4"
-                >
-                  <span className="flex items-start justify-between gap-3 sm:gap-4">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium text-zinc-950 dark:text-white sm:text-base">{repo.name}</span>
-                      <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400 sm:mt-1 sm:text-sm">
-                        {repo.description || "No repository description"}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500 sm:mt-1 sm:h-4 sm:w-4" />
-                  </span>
-                  <span className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400 sm:mt-4 sm:gap-3 sm:text-xs">
-                    <span className="rounded-md bg-white px-1.5 py-0.5 dark:bg-zinc-950 sm:px-2 sm:py-1">{repo.language}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      {repo.stars}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <GitFork className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      {repo.forks}
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </AnimatedSection>
-
       <AnimatedSection id="contact" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid gap-6 rounded-xl border border-zinc-200 bg-zinc-950 p-4 text-white shadow-sm dark:border-zinc-800 sm:gap-8 sm:p-6 md:grid-cols-[1fr_auto] md:p-8 lg:p-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300 sm:text-sm">Contact</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300 sm:text-sm">
+              {lang === "en" ? "Contact" : "Kontak"}
+            </p>
             <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl md:text-4xl">
-              Need an engineer who can connect software with real equipment?
+              {lang === "en"
+                ? "Need an engineer who can connect software with real equipment?"
+                : "Butuh engineer yang bisa menghubungkan software dengan perangkat keras nyata?"}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-300 sm:mt-4 sm:text-base sm:leading-7">
-              Discuss IoT systems, automation projects, dashboards, full-stack applications, or technical implementation support.
+              {lang === "en"
+                ? "Discuss IoT systems, automation projects, dashboards, full-stack applications, or freelance technical implementation."
+                : "Diskusikan proyek IoT, otomasi industri, dashboard DCIM, aplikasi web/mobile, atau kolaborasi freelance teknis."}
             </p>
           </div>
           <div className="flex flex-col justify-center gap-2.5 sm:gap-3 md:min-w-64">
@@ -1129,6 +1408,26 @@ export default function Portfolio() {
           ) : null}
         </DialogContent>
       </Dialog>
+
+      <Dialog open={uwbSimOpen} onOpenChange={setUwbSimOpen}>
+        <DialogContent className="max-h-[92dvh] w-[95vw] max-w-6xl overflow-y-auto border-zinc-200 p-0 dark:border-zinc-800">
+          {uwbSimOpen ? <UwbIsometricSim lang={lang} /> : null}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={containmentSimOpen} onOpenChange={setContainmentSimOpen}>
+        <DialogContent className="max-h-[92dvh] w-[95vw] max-w-6xl overflow-y-auto border-zinc-200 p-0 dark:border-zinc-800">
+          {containmentSimOpen ? <ContainmentDigitalTwinSim lang={lang} /> : null}
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={bioSimOpen} onOpenChange={setBioSimOpen}>
+        <DialogContent className="max-h-[92dvh] w-[95vw] max-w-6xl overflow-y-auto border-zinc-200 p-0 dark:border-zinc-800">
+          {bioSimOpen ? <BiometricDoorSim lang={lang} /> : null}
+        </DialogContent>
+      </Dialog>
+
+      <SmartQaWidget lang={lang} />
     </main>
   );
 }
