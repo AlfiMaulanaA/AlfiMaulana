@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
@@ -1140,6 +1141,18 @@ export default function Portfolio() {
               </Card>
             ))}
           </div>
+            <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center">
+              <p className="text-xs text-zinc-600 dark:text-zinc-300 sm:text-sm">
+                {lang === "en"
+                  ? "Ready-to-use NDA, Statement of Work (SOW), Service Contract (SPK), and Handover (BAST) templates for client onboarding."
+                  : "Tersedia template NDA, Statement of Work (SOW), Kontrak SPK, dan BAST siap pakai untuk onboarding klien."}
+              </p>
+              <Button asChild size="sm" variant="outline" className="shrink-0 rounded-md">
+                <Link href="/business">
+                  {lang === "en" ? "Open Contract & SOW Templates" : "Buka Template Kontrak & SOW"}
+                </Link>
+              </Button>
+            </div>
         </div>
       </AnimatedSection>
 
