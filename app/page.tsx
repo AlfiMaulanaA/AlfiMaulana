@@ -139,40 +139,40 @@ const selectedWorks = [
     href: "https://github.com/AlfiMaulanaA/Palm-Containment",
   },
   {
-    title: "Biometrics Palm & Face Recognition",
-    type: "Security System",
+    title: "WatchPoint (WP)",
+    type: "AI Security & Tracking",
     description:
-      "Biometric access concept combining palm and face recognition workflows for secure identity verification.",
-    image: "/images/BiometricsPalm&FaceRecognition.png",
-    tags: ["Security", "Computer Vision", "Integration"],
-    href: "https://github.com/AlfiMaulanaA/SecurityDoorPYZK",
+      "Multi-camera Face Recognition & Smart Tracking platform with RetinaFace + ArcFace 512-d side-angle AI, RTSP CCTV patrol, and Webhook/MQTT alerts.",
+    image: "/images/WatchPoint.png",
+    tags: ["Next.js", "InsightFace", "RTSP/MQTT"],
+    href: "https://github.com/AlfiMaulanaA/WacthPoint",
   },
   {
-    title: "OCR Apps",
-    type: "Document Processing",
+    title: "PlanBox",
+    type: "Productivity Workspace",
     description:
-      "OCR-focused application interface for converting image documents into structured text and reviewable outputs.",
-    image: "/images/OCR-Apps.png",
-    tags: ["OCR", "Web App", "Automation"],
-    href: "https://github.com/AlfiMaulanaA",
+      "Self-hosted project workspace combining Kanban, Todo List, Notes, Timeline (Gantt Chart), 4-tier RBAC, and custom Telegram bot reminders.",
+    image: "/images/PlanBox.png",
+    tags: ["Kanban", "Gantt", "Telegram Bot"],
+    href: "https://github.com/AlfiMaulanaA/PlanBox",
   },
   {
-    title: "POS Coffee Shop Cafe",
+    title: "POS Simple",
     type: "Business Application",
     description:
-      "Point-of-sale interface for cafe operations with product, order, and transaction-oriented screens.",
-    image: "/images/POS-CoffeeShopCafe.png",
-    tags: ["POS", "Operations", "UI"],
-    href: "https://github.com/AlfiMaulanaA",
+      "Flexible Point-of-Sale web app for warung and small eateries supporting local SQLite & hosted PostgreSQL, open bills, shifts, and Telegram alerts.",
+    image: "/images/POS-Simple.png",
+    tags: ["Next.js", "SQLite/PG", "POS"],
+    href: "https://github.com/AlfiMaulanaA/Simple-POS",
   },
   {
-    title: "NextNode Apps",
-    type: "Full-Stack Platform",
+    title: "Storis",
+    type: "Personal NAS Workspace",
     description:
-      "Full-stack application work using modern web architecture for front-end experiences and backend services.",
-    image: "/images/NextNode-Apps.png",
-    tags: ["Next.js", "Node.js", "API"],
-    href: "https://github.com/AlfiMaulanaA/Next-NodeApps",
+      "Lightweight single-owner Network Attached Storage (NAS) web app with a Drive-inspired UI, disk storage, share links, and SQLite metadata.",
+    image: "/images/Storis.png",
+    tags: ["NAS", "SQLite", "Self-Hosted"],
+    href: "https://github.com/AlfiMaulanaA/Storis",
   },
   {
     title: "Landing Experience",
@@ -1014,7 +1014,7 @@ export default function Portfolio() {
                       {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
                     </Button>
                   ) : null}
-                  {work.title.includes("Biometrics") ? (
+                  {work.title.includes("WatchPoint") ? (
                     <Button
                       type="button"
                       size="sm"

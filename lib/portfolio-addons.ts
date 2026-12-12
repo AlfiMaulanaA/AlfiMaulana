@@ -304,32 +304,32 @@ export const SELECTED_WORKS_COPY: Record<
       id: "Dashboard monitoring containment data center dengan status operasional, sinyal hardware, dan telemetri lapangan.",
     },
   },
-  "Biometrics Palm & Face Recognition": {
-    type: { en: "Security System", id: "Sistem Keamanan" },
+  "WatchPoint (WP)": {
+    type: { en: "AI Security & Tracking", id: "AI Keamanan & Pelacakan" },
     description: {
-      en: "Biometric access concept combining palm and face recognition workflows for secure identity verification.",
-      id: "Sistem kontrol akses biometrik yang menggabungkan pengenalan telapak tangan dan wajah untuk verifikasi identitas aman.",
+      en: "Multi-camera Face Recognition & Smart Tracking platform with RetinaFace + ArcFace 512-d side-angle AI, RTSP CCTV patrol, and Webhook/MQTT alerts.",
+      id: "Platform Face Recognition & Smart Tracking multi-kamera dengan AI RetinaFace + ArcFace 512-d sudut samping, patroli CCTV RTSP, dan notifikasi Webhook/MQTT.",
     },
   },
-  "OCR Apps": {
-    type: { en: "Document Processing", id: "Pemrosesan Dokumen" },
+  "PlanBox": {
+    type: { en: "Productivity Workspace", id: "Workspace Produktivitas" },
     description: {
-      en: "OCR-focused application interface for converting image documents into structured text and reviewable outputs.",
-      id: "Aplikasi berbasis OCR untuk mengubah dokumen gambar menjadi teks terstruktur dan mudah ditinjau.",
+      en: "Self-hosted project workspace combining Kanban, Todo List, Notes, Timeline (Gantt Chart), 4-tier RBAC, and custom Telegram bot reminders.",
+      id: "Workspace proyek self-hosted yang menggabungkan Kanban, Todo List, Notes, Timeline (Gantt Chart), RBAC 4-level, dan pengingat bot Telegram.",
     },
   },
-  "POS Coffee Shop Cafe": {
+  "POS Simple": {
     type: { en: "Business Application", id: "Aplikasi Bisnis" },
     description: {
-      en: "Point-of-sale interface for cafe operations with product, order, and transaction-oriented screens.",
-      id: "Aplikasi kasir (POS) untuk operasional kafe mencakup manajemen produk, pesanan, dan transaksi.",
+      en: "Flexible Point-of-Sale web app for warung and small eateries supporting local SQLite & hosted PostgreSQL, open bills, shifts, and Telegram alerts.",
+      id: "Aplikasi kasir (POS) fleksibel untuk warung & tempat makan, mendukung SQLite lokal & PostgreSQL hosted, open bill, shift, dan notifikasi Telegram.",
     },
   },
-  "NextNode Apps": {
-    type: { en: "Full-Stack Platform", id: "Platform Full-Stack" },
+  "Storis": {
+    type: { en: "Personal NAS Workspace", id: "Workspace NAS Pribadi" },
     description: {
-      en: "Full-stack application work using modern web architecture for front-end experiences and backend services.",
-      id: "Aplikasi full-stack dengan arsitektur web modern untuk antarmuka frontend maupun layanan backend.",
+      en: "Lightweight single-owner Network Attached Storage (NAS) web app with a Drive-inspired UI, disk storage, share links, and SQLite metadata.",
+      id: "Aplikasi web NAS pribadi ringan bergaya Drive untuk LAN/server pribadi dengan penyimpanan disk langsung, tautan berbagi, dan metadata SQLite.",
     },
   },
   "Landing Experience": {
