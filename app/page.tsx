@@ -974,15 +974,47 @@ export default function Portfolio() {
                       </p>
                       <h3 className="mt-0.5 text-base font-semibold text-zinc-950 dark:text-white sm:mt-1 sm:text-xl">{work.title}</h3>
                     </div>
-                    <a
-                      href={work.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-md border border-zinc-200 p-1.5 text-zinc-600 transition hover:border-zinc-950 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-white dark:hover:text-white sm:p-2"
-                      aria-label={`Open ${work.title}`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {work.title.includes("Indoor Tracking") ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setUwbSimOpen(true)}
+                          className="h-8 rounded-md bg-emerald-600 px-2.5 text-xs font-medium text-white hover:bg-emerald-500"
+                        >
+                          {lang === "en" ? "Simulate" : "Simulasi"}
+                        </Button>
+                      ) : null}
+                      {work.title.includes("Containment") ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setContainmentSimOpen(true)}
+                          className="h-8 rounded-md bg-blue-600 px-2.5 text-xs font-medium text-white hover:bg-blue-500"
+                        >
+                          {lang === "en" ? "Simulate" : "Simulasi"}
+                        </Button>
+                      ) : null}
+                      {work.title.includes("WatchPoint") ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setBioSimOpen(true)}
+                          className="h-8 rounded-md bg-red-600 px-2.5 text-xs font-medium text-white hover:bg-red-500"
+                        >
+                          {lang === "en" ? "Simulate" : "Simulasi"}
+                        </Button>
+                      ) : null}
+                      <a
+                        href={work.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-md border border-zinc-200 p-1.5 text-zinc-600 transition hover:border-zinc-950 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-white dark:hover:text-white sm:p-2"
+                        aria-label={`Open ${work.title}`}
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </div>
                   </div>
                   <p className="text-xs leading-5 text-zinc-600 dark:text-zinc-300 sm:text-sm sm:leading-6">
                     {localized ? tx(localized.description, lang) : work.description}
@@ -994,36 +1026,6 @@ export default function Portfolio() {
                       </Badge>
                     ))}
                   </div>
-                  {work.title.includes("Indoor Tracking") ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => setUwbSimOpen(true)}
-                      className="mt-4 w-full rounded-md bg-emerald-600 text-white hover:bg-emerald-500"
-                    >
-                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
-                    </Button>
-                  ) : null}
-                  {work.title.includes("Containment") ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => setContainmentSimOpen(true)}
-                      className="mt-4 w-full rounded-md bg-blue-600 text-white hover:bg-blue-500"
-                    >
-                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
-                    </Button>
-                  ) : null}
-                  {work.title.includes("WatchPoint") ? (
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => setBioSimOpen(true)}
-                      className="mt-4 w-full rounded-md bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
-                    >
-                      {lang === "en" ? "Open Simulate Project" : "Buka Simulasi Project"}
-                    </Button>
-                  ) : null}
                 </CardContent>
               </Card>
               );

@@ -15,38 +15,38 @@ type BioStage = "STANDBY" | "FACE_SCAN" | "PALM_SCAN" | "GRANTED";
 const BIO_CREDITS: Record<Lang, Array<{ title: string; body: string }>> = {
   en: [
     {
-      title: "BIOMETRIC DOOR ACCESS",
-      body: "Dual-factor physical security door combining 3D face recognition and infrared palm-vein matching.",
+      title: "WATCHPOINT (WP) SMART TRACKING",
+      body: "Multi-camera Face Recognition & Smart Tracking platform with RetinaFace + ArcFace 512-d side-angle AI.",
     },
     {
-      title: "STAGE 1 — FACE RECOGNITION",
-      body: "Anti-spoofing liveness camera verifies facial geometry before enabling the palm scanner.",
+      title: "STAGE 1 — MULTI-CAM & SIDE-ANGLE SCAN",
+      body: "Detects and tracks targets across RTSP CCTV and USB cameras even at 70°-90° side angles.",
     },
     {
-      title: "STAGE 2 — PALM VEIN SCAN",
-      body: "Near-infrared sensor maps sub-dermal palm vein patterns for contactless, high-accuracy auth.",
+      title: "STAGE 2 — LOCKED & FOLLOW + MQTT/WEBHOOK",
+      body: "Locks onto the matched person, logs floor/room movement, and dispatches Webhook/MQTT alerts.",
     },
     {
-      title: "DOOR RELAY & AUTO-LOCK",
-      body: "Solenoid/magnetic lock releases on dual-match and automatically re-locks once entry completes.",
+      title: "AUTOMATED DOOR & OUTPUT TRIGGER",
+      body: "Custom Webhook/MQTT payload unlocks connected access doors or notifies security dashboards in real time.",
     },
   ],
   id: [
     {
-      title: "AKSES PINTU BIOMETRIK",
-      body: "Keamanan pintu fisik dua faktor yang menggabungkan pengenalan wajah dan pemindaian telapak tangan.",
+      title: "WATCHPOINT (WP) SMART TRACKING",
+      body: "Platform Face Recognition & Smart Tracking multi-kamera dengan AI RetinaFace + ArcFace 512-d sudut samping.",
     },
     {
-      title: "TAHAP 1 — FACE RECOGNITION",
-      body: "Kamera anti-spoofing memverifikasi geometri wajah sebelum mengaktifkan sensor telapak tangan.",
+      title: "TAHAP 1 — MULTI-CAM & SIDE-ANGLE SCAN",
+      body: "Mendeteksi dan melacak target di kamera CCTV RTSP & USB bahkan pada sudut samping 70°-90°.",
     },
     {
-      title: "TAHAP 2 — PALM VEIN SCAN",
-      body: "Sensor inframerah membaca pola pembuluh darah telapak tangan secara contactless dan akurat.",
+      title: "TAHAP 2 — LOCKED & FOLLOW + MQTT/WEBHOOK",
+      body: "Mengunci target, mencatat perpindahan lantai/ruangan, dan mengirim notifikasi Webhook/MQTT.",
     },
     {
-      title: "RELAY PINTU & AUTO-LOCK",
-      body: "Kunci magnetik terbuka saat kedua faktor cocok, lalu mengunci rapat otomatis setelah lewat.",
+      title: "AKSES PINTU & OUTPUT OTOMATIS",
+      body: "Payload Webhook/MQTT kustom membuka pintu akses terhubung atau mengirim alert ke sistem keamanan.",
     },
   ],
 };
@@ -346,12 +346,12 @@ function BiometricDoorScene({
             }`}
           >
             {stageLabel === "FACE_SCAN"
-              ? "SCANNING FACE..."
+              ? "RETINAFACE: TRACKING..."
               : stageLabel === "PALM_SCAN"
-                ? "SCANNING PALM..."
+                ? "ARCFACE 512-d: MATCH"
                 : stageLabel === "GRANTED"
-                  ? "ACCESS GRANTED"
-                  : "BIO: STANDBY"}
+                  ? "MQTT TRIGGER -> UNLOCKED"
+                  : "WP: STANDBY"}
           </div>
         </Html>
       </group>
@@ -515,19 +515,19 @@ export function BiometricDoorSim({ lang }: { lang: Lang }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 pr-12 dark:border-zinc-800">
         <div>
           <div className="flex items-center gap-2">
-            <Badge variant="outline" className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-              BIOMETRIC 3D
+            <Badge variant="outline" className="font-mono text-[11px] text-red-600 dark:text-red-400">
+              WATCHPOINT 3D
             </Badge>
             <span className="text-sm font-semibold text-zinc-950 dark:text-white">
               {lang === "en"
-                ? "Palm Vein & Face Recognition Door Simulation"
-                : "Simulasi Pintu Akses Biometrik Wajah & Telapak Tangan"}
+                ? "WatchPoint Smart Tracking & Output Trigger Simulation"
+                : "Simulasi Smart Tracking & Output Trigger WatchPoint"}
             </span>
           </div>
           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
             {lang === "en"
-              ? "Two-factor facial + palm-vein verification unlocking a motorized security door."
-              : "Verifikasi dua faktor wajah + telapak tangan untuk membuka pintu keamanan otomatis."}
+              ? "RetinaFace + ArcFace 512-d face tracking dispatching MQTT/Webhook door access."
+              : "Pelacakan wajah RetinaFace + ArcFace 512-d yang memicu akses pintu via MQTT/Webhook."}
           </p>
         </div>
 
@@ -542,7 +542,7 @@ export function BiometricDoorSim({ lang }: { lang: Lang }) {
             className="h-8 gap-1.5 text-xs"
           >
             <ScanFace className="h-3.5 w-3.5" />
-            {lang === "en" ? "Scan Face + Palm" : "Scan Wajah + Telapak"}
+            {lang === "en" ? "Track & Trigger" : "Lacak & Trigger"}
           </Button>
           <Button
             size="sm"
@@ -651,7 +651,11 @@ export function BiometricDoorSim({ lang }: { lang: Lang }) {
                         : "text-red-500"
                 }`}
               >
-                {telemetry.stage}
+                {telemetry.stage === "FACE_SCAN"
+                  ? "TRACKING"
+                  : telemetry.stage === "PALM_SCAN"
+                    ? "MATCHED (512-d)"
+                    : telemetry.stage}
               </span>
             </span>
             <span>
@@ -660,10 +664,13 @@ export function BiometricDoorSim({ lang }: { lang: Lang }) {
           </div>
           <div className="flex flex-wrap gap-3 text-zinc-500 dark:text-zinc-400">
             <span>
-              FACE: <span className="text-sky-500">{telemetry.faceScore}</span>
+              ARCFACE: <span className="text-sky-500">{telemetry.faceScore}</span>
             </span>
             <span>
-              PALM VEIN: <span className="text-emerald-500">{telemetry.palmScore}</span>
+              MQTT OUTPUT:{" "}
+              <span className="text-emerald-500">
+                {telemetry.stage === "GRANTED" ? "DISPATCHED" : telemetry.palmScore}
+              </span>
             </span>
           </div>
         </div>
